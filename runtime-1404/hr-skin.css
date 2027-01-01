@@ -1,0 +1,168 @@
+
+/* Elhout Exploit presentation only. */
+html,body{height:100%;margin:0;color:#eff7ff;background:#041024!important;font-family:Arial,sans-serif}
+body{background-image:linear-gradient(rgba(2,8,20,.70),rgba(2,8,20,.79)),url("hr-assets/wallpaper.jpg")!important;background-position:center!important;background-size:cover!important;background-attachment:fixed!important}
+.hr-runtime-brand{text-align:center;width:100%;padding:0;margin:0 auto;color:#fff}
+.hr-runtime-brand img{width:84px;height:80px;object-fit:contain;display:block;margin:0 auto 5px;filter:drop-shadow(0 0 12px #087fdc)}
+.hr-brand-name{font-weight:900;font-size:27px;letter-spacing:2px;line-height:1.15;text-shadow:0 0 12px #088cff}.hr-brand-name b{color:#26acff}
+.hr-support{font-size:14px;line-height:1.4;font-weight:bold;color:#c9e9ff}
+body.hr-entry{padding:0!important}
+.hr-entry main{background:transparent!important;border:0!important;border-radius:0!important;max-width:800px;width:100%;min-height:100vh;margin:0 auto!important;text-align:center;padding:40px 14px!important;box-shadow:none!important}
+.hr-entry main>header{display:none!important}
+.hr-entry .status-grid{width:310px;max-width:90%;margin:6px auto 4px;font-size:13px;text-align:left}
+.hr-entry .status-grid td{border-bottom:0;padding:2px 3px;font-size:13px}
+.hr-entry .status-grid tr:nth-child(2),.hr-entry .status-grid tr:nth-child(3){display:none}
+.hr-entry #selection-note{margin:3px auto 8px!important;color:#b9d9f0;font-size:13px}
+.hr-entry #picker{min-height:175px;margin:6px auto 0}
+.hr-entry #picker-title{display:none}
+.hr-entry #btn-container .btn{width:132px!important;height:132px!important;padding:0!important;border-radius:50%!important;border:1px solid #329cf0!important;background:radial-gradient(circle at 35% 28%,#164d8b,#030e21 70%)!important;color:transparent!important;font-size:0!important;box-shadow:0 0 24px rgba(25,130,255,.25);position:relative}
+.hr-entry #btn-container .btn[data-payload="goldhen"]:before{content:"";display:block;width:70px;height:70px;margin:auto;background:center/contain no-repeat url("hr-assets/ps-start.svg")}
+.hr-entry #btn-container .btn[data-payload="goldhen"]:after{content:"START";position:absolute;left:0;right:0;top:100%;margin-top:7px;font:bold 18px Arial;color:#fff}
+.hr-entry #btn-container .btn:not([data-payload="goldhen"]):after{content:"Reload";font:bold 17px Arial;color:#fff}
+.hr-entry #btn-container .btn:focus{outline:2px solid #72c9ff!important;outline-offset:3px}
+.hr-entry .hr-compatibility-note{margin:7px auto 0;padding:6px 14px;width:180px;background:#0d223d;border:1px solid #2d9aff;border-radius:9px;color:#a9dcff;text-align:center;font:bold 15px Arial}
+.hr-entry footer{padding:10px;margin:4px auto;font-size:11px;opacity:.7}
+#brand{display:block!important;height:auto!important;margin:0 auto!important;padding:40px 12px 0!important;background:transparent!important;border:0!important;letter-spacing:normal!important;text-transform:none!important}
+#spin,body.log #spin{display:block!important;width:58px;height:58px;margin:-29px 0 0 -29px;border:5px solid rgba(65,186,255,.22);border-top-color:#54c4ff;border-right-color:#2589ff;box-shadow:0 0 18px #1b79bd55;position:absolute;top:48%;left:50%}
+#hr-runtime-feedback{position:absolute;top:calc(48% + 43px);left:0;right:0;text-align:center;font-size:18px;line-height:1.45;color:#8fd0ff;font-weight:bold}
+#hr-runtime-feedback span{display:block}
+.hr-runtime-choice{position:absolute;top:calc(48% + 120px);left:0;right:0;text-align:center;color:#c6e9ff}
+.hr-runtime-choice strong,.hr-runtime-choice span{display:block;margin:4px}
+.hr-runtime-choice strong{display:inline-block;padding:8px 22px;border:1px solid #309cff;border-radius:9px;background:#0d223d}
+#loader-hint,body.log #wrap,body.done #success,body.fail #msg{display:none!important}
+html[data-hr-state="success"] #spin,html[data-hr-state="failed"] #spin{display:none!important}
+html[data-hr-state="success"] #hr-runtime-feedback{color:#7cedac}
+html[data-hr-state="failed"] #hr-runtime-feedback{color:#ff9b9f}
+@media(max-height:600px){.hr-runtime-brand img{width:64px;height:59px}.hr-brand-name{font-size:22px}.hr-entry main{padding-top:16px!important}#brand{padding-top:16px!important}}
+
+/* V36: shared Elhout Exploit identity. Purely presentational; no new assets or scripts. */
+.hr-identity{display:block!important;direction:ltr;font-family:Arial,Tahoma,sans-serif;box-sizing:border-box!important;max-width:680px!important;width:100%!important;margin:0 auto 10px!important;padding:0 10px!important;text-align:center;color:#eef6ff;line-height:1.25}
+.hr-identity *{box-sizing:border-box}
+.hr-identity-top{display:flex;align-items:center;justify-content:center;margin:0 auto 9px}
+.hr-identity .hr-identity-logo{display:block!important;flex:0 0 auto!important;width:82px!important;height:76px!important;max-height:76px!important;object-fit:contain;margin:0 16px 0 0!important;filter:drop-shadow(0 0 12px rgba(24,143,255,.46))}
+.hr-identity-wordmark{flex:0 1 auto;text-align:center}
+.hr-identity-name{font-size:40px;font-weight:900;letter-spacing:2px;white-space:nowrap;line-height:1.03;color:#f5faff;text-shadow:0 2px 0 #15548b,0 0 24px rgba(39,155,255,.45)}
+.hr-identity-country{font-size:17px;font-weight:800;letter-spacing:8px;line-height:1.3;color:#64c5ff;display:flex;align-items:center;justify-content:center;margin-top:4px;text-shadow:0 0 12px rgba(18,149,255,.45)}
+.hr-identity-country span{height:1px;width:24px;background:#2c8bce;margin:0 9px 0 2px}
+.hr-identity-country span:first-child{margin:0 11px 0 0}
+.hr-identity-firmware{display:flex;align-items:center;justify-content:center;margin:2px auto 8px;max-width:570px}
+.hr-identity-range{flex:0 0 auto;white-space:nowrap;border-left:3px solid #42b7ff;border-radius:4px;padding:8px 12px;background:linear-gradient(90deg,rgba(15,91,154,.44),rgba(8,26,48,.48));color:#8ccaed;font-size:12px;font-weight:800;letter-spacing:1px;text-align:left}
+.hr-identity-range strong{display:block;color:#f1fbff;font-size:22px;letter-spacing:.5px;line-height:1.08;margin-top:2px}
+.hr-identity-range i{font-size:16px;font-style:normal;color:#4eacdf}
+.hr-identity-languages{text-align:left;padding-left:13px;font-size:13px;color:#d0e7f7;line-height:1.48;font-weight:600}
+.hr-identity-languages [lang="ar"]{text-align:left;color:#f1f7ff;font-size:15px}
+.hr-identity-values{display:flex;align-items:center;justify-content:center;margin:6px auto 0;max-width:570px;border-top:1px solid rgba(79,175,242,.27);border-bottom:1px solid rgba(79,175,242,.27);padding:7px 0;background:linear-gradient(90deg,transparent,rgba(8,55,104,.26),transparent)}
+.hr-identity-value{display:flex;align-items:center;justify-content:center;flex:1 1 0;padding:0 8px;text-align:left;min-width:0}
+.hr-identity-value+.hr-identity-value{border-left:1px solid rgba(79,175,242,.35)}
+.hr-value-icon{display:block;color:#59bdff;font-size:25px;line-height:1;font-weight:900;margin-right:9px;text-shadow:0 0 10px rgba(54,159,255,.6)}
+.hr-stability-icon{color:#5be0c1;text-shadow:0 0 10px rgba(44,210,182,.35)}
+.hr-identity-value strong{display:block;white-space:normal;font-size:11px;letter-spacing:.65px;color:#e0f2ff;line-height:1.2}
+.hr-identity-value [lang="ar"]{display:block;text-align:left;font-size:13px;color:#9fcce9;margin-top:2px;line-height:1.2}
+@media(max-height:800px){
+ .hr-identity-top{margin-bottom:5px}
+ .hr-identity .hr-identity-logo{width:68px!important;height:62px!important;max-height:62px!important;margin-right:12px!important}
+ .hr-identity-name{font-size:34px}
+ .hr-identity-country{font-size:14px;letter-spacing:7px;margin-top:2px}
+ .hr-identity-firmware{margin-bottom:5px}
+ .hr-identity-range{padding:5px 9px}
+ .hr-identity-range strong{font-size:19px}
+ .hr-identity-languages{font-size:12px}
+ .hr-identity-languages [lang="ar"]{font-size:13px}
+ .hr-identity-values{padding:5px 0;margin-top:4px}
+}
+@media(max-height:650px){
+ .hr-identity{margin-bottom:3px!important}
+ .hr-identity .hr-identity-logo{width:50px!important;height:48px!important;max-height:48px!important}
+ .hr-identity-name{font-size:28px}
+ .hr-identity-country{font-size:12px;letter-spacing:6px}
+ .hr-identity-range strong{font-size:17px}
+ .hr-identity-range{font-size:10px;padding:4px 8px}
+ .hr-identity-languages{font-size:11px;line-height:1.25}
+ .hr-identity-languages [lang="ar"]{font-size:12px}
+ .hr-identity-value strong{font-size:10px}
+ .hr-identity-value [lang="ar"]{font-size:11px}
+ .hr-identity-values{padding:4px 0}
+}
+@media(max-width:480px){
+ .hr-identity{padding:0 4px!important}
+ .hr-identity .hr-identity-logo{width:54px!important;height:50px!important;max-height:50px!important;margin-right:9px!important}
+ .hr-identity-name{font-size:27px;letter-spacing:1px}
+ .hr-identity-country{font-size:11px;letter-spacing:6px}
+ .hr-identity-firmware{flex-wrap:wrap}
+ .hr-identity-languages{text-align:center;padding:3px 0 0;width:100%;font-size:11px}
+ .hr-identity-languages [lang="ar"]{text-align:center;font-size:12px}
+ .hr-identity-range{font-size:10px;padding:4px 10px}
+ .hr-identity-range strong{display:inline;margin:0 0 0 5px;font-size:17px}
+ .hr-identity-value{padding:0 4px}
+ .hr-identity-value strong{font-size:9px;letter-spacing:0}
+ .hr-identity-value [lang="ar"]{font-size:11px}
+ .hr-value-icon{font-size:20px;margin-right:5px}
+}
+
+/* V36: identical branding and a matching visual language on the dedicated page. */
+body{background-image:linear-gradient(rgba(2,8,20,.74),rgba(2,8,20,.87)),url('hr-assets/wallpaper.jpg')!important}
+.hr-entry main{padding:67px 16px 12px!important;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;min-height:100vh;max-width:900px}
+.hr-entry #picker{margin:4px auto 0;min-height:160px;order:2}
+.hr-entry #btn-container .btn{width:132px!important;height:132px!important;background:radial-gradient(circle at 35% 28%,rgba(32,118,220,.25),rgba(3,12,28,.88) 68%)!important;box-shadow:0 0 22px rgba(0,128,255,.22),inset 0 0 22px rgba(0,128,255,.12)!important;border-color:rgba(40,169,255,.55)!important}
+.hr-entry #btn-container .btn[data-payload="goldhen"]:after{content:"START  /  ابدأ";font:800 16px Arial;white-space:nowrap}
+.hr-entry .status-grid{order:3;margin:5px auto 0;width:auto;min-width:260px}
+.hr-entry #selection-note{order:4;margin:3px auto!important;max-width:95%}
+.hr-entry #note{order:5}
+.hr-entry .hr-runtime-selection{order:6}
+.hr-entry footer{order:7;margin:4px auto 0;padding:4px 8px;line-height:1.25;font-size:10px;color:#99b9d0}
+.hr-runtime-selection{box-sizing:border-box;width:92%;max-width:680px;padding:11px 14px;margin:5px auto 0;border-radius:16px;border:1px solid rgba(38,145,255,.55);background:rgba(3,12,28,.86);box-shadow:0 0 24px rgba(0,105,220,.22);text-align:center}
+.hr-selection-title{font:600 20px/1.2 Arial;color:#f5f9ff;margin:0}
+.hr-selection-ar{font:700 13px/1.3 Arial;color:#9bd6ff;margin:3px 0 5px}
+.hr-entry .hr-compatibility-note,.hr-runtime-selection strong{display:block;width:auto;max-width:220px;padding:9px 15px;margin:5px auto 0;background:rgba(42,61,86,.75);border:1px solid #3c8fcb;border-radius:8px;color:#e0f2ff;font:700 15px/1.2 Arial}
+.hr-runtime-choice{top:auto;bottom:8%;left:0;right:0}
+.hr-runtime-choice .hr-selected-firmware{display:block;font:600 12px Arial;color:#9cc9e8;margin:5px}
+#brand{padding:67px 16px 0!important}
+#spin,body.log #spin{top:50%}
+#hr-runtime-feedback{top:calc(50% + 40px)}
+@media(max-height:800px){.hr-entry #picker{min-height:144px}.hr-entry #btn-container .btn{width:112px!important;height:112px!important}.hr-entry #btn-container .btn[data-payload="goldhen"]:before{width:63px;height:63px}.hr-entry .hr-runtime-selection{padding:8px 12px}}
+@media(max-height:700px){.hr-entry main,#brand{padding-top:56px!important}}
+@media(max-height:620px){.hr-entry main,#brand{padding-top:30px!important}.hr-entry #picker{min-height:120px}.hr-entry #btn-container .btn{width:92px!important;height:92px!important}.hr-entry #btn-container .btn[data-payload="goldhen"]:before{width:56px;height:56px}.hr-runtime-choice{bottom:3%}#spin,body.log #spin{top:48%}#hr-runtime-feedback{top:calc(48% + 38px)}}
+@media(max-width:480px){.hr-entry main,#brand{padding-top:24px!important}}
+
+/* Elhout Exploit - royal blue, metallic gold, cyan accents. */
+.hr-identity .hr-identity-logo{border:1px solid rgba(240,197,91,.82);border-radius:12px;padding:1px;background:#211d6e;filter:drop-shadow(0 0 9px rgba(241,194,85,.45))!important}
+.hr-identity-name{font-family:Arial,Tahoma,sans-serif;font-weight:900;font-size:46px;letter-spacing:3px;color:#fff6da;line-height:1.02;text-shadow:0 2px 0 #aa751d,0 0 20px rgba(255,184,57,.38)}
+.hr-identity-country{color:#f2ca67;letter-spacing:10px;text-shadow:0 0 14px rgba(255,207,83,.48)}
+.hr-identity-country span{background:#d8af54}
+.hr-identity-range{border-left-color:#e7b951;background:linear-gradient(90deg,rgba(41,36,103,.86),rgba(8,21,47,.72));color:#edcd85}
+.hr-identity-range strong{color:#fff4d6}
+.hr-identity-range i{color:#d5ad56}
+.hr-identity-languages{color:#d8e9ff;text-shadow:0 1px 5px #05091e}
+.hr-identity-languages [lang="ar"]{color:#f7f8ff}
+.hr-identity-values{border-top-color:rgba(236,195,85,.42);border-bottom-color:rgba(236,195,85,.42);background:linear-gradient(90deg,transparent,rgba(25,26,87,.75),transparent)}
+.hr-identity-value+.hr-identity-value{border-left-color:rgba(236,195,85,.42)}
+.hr-value-icon{color:#f4c65e;text-shadow:0 0 10px rgba(240,183,55,.38)}
+.hr-stability-icon{color:#74d9f4;text-shadow:0 0 10px rgba(81,199,241,.45)}
+.hr-identity-value strong{color:#f8e9c4;text-shadow:0 1px 4px #05091e}
+.hr-identity-value [lang="ar"]{color:#c1e6fc;text-shadow:0 1px 4px #05091e}
+@media(max-height:800px){.hr-identity-name{font-size:39px}.hr-identity-country{letter-spacing:8px}}
+@media(max-height:650px){.hr-identity-name{font-size:30px}.hr-identity-country{letter-spacing:6px}}
+@media(max-width:480px){.hr-identity-name{font-size:30px;letter-spacing:1.5px}.hr-identity-country{letter-spacing:7px}}
+
+body{background:#080b24!important;background-image:linear-gradient(90deg,rgba(6,9,24,.53),rgba(6,9,28,.79) 32%,rgba(6,9,28,.88) 50%,rgba(6,9,28,.78) 75%,rgba(6,9,24,.53)),url('hr-assets/wallpaper.jpg')!important;background-position:center!important;background-size:cover!important;background-attachment:fixed!important}
+.hr-entry #btn-container .btn{background:radial-gradient(circle at 35% 28%,rgba(50,56,145,.84),rgba(8,14,35,.94) 68%)!important;border:2px solid rgba(232,192,98,.85)!important;box-shadow:0 0 22px rgba(0,126,255,.38),inset 0 0 19px rgba(238,188,71,.12)!important}
+.hr-entry #btn-container .btn[data-payload="goldhen"]:after{color:#fff2cf;text-shadow:0 0 9px rgba(239,183,69,.43)}
+.hr-runtime-selection{background:rgba(7,13,39,.89)!important;border-color:rgba(100,161,237,.56)!important;box-shadow:0 0 22px rgba(30,104,207,.27)!important}
+.hr-entry .hr-compatibility-note,.hr-runtime-selection strong{background:rgba(29,39,89,.87)!important;border-color:rgba(104,168,232,.65)!important;color:#fff3d3!important}
+#spin,body.log #spin{border-top-color:#f4cc6a;border-right-color:#deb054}
+
+/* V37 — countdown shown exclusively after a confirmed failure. */
+#hr-restart-note[hidden]{display:none!important}
+#hr-restart-note{display:block;margin:8px auto 0;max-width:95%;text-align:center;font:600 13px/1.35 Arial,Tahoma,sans-serif;color:#e0efff}
+#hr-restart-note span{display:block;margin:2px auto}
+#hr-restart-cancel{display:inline-block;margin:5px auto 0;padding:4px 13px;border-radius:6px;border:1px solid #6d93bf;color:#e7f4ff;background:rgba(9,22,43,.94);font:600 12px Arial;cursor:pointer}
+#hr-restart-cancel:focus{outline:2px solid #f2c75f;outline-offset:2px}
+@media(max-height:620px){#hr-restart-note{margin-top:4px;font-size:11px}#hr-restart-cancel{margin-top:3px;padding:3px 10px;font-size:11px}}
+/* Leave room for the failure countdown without covering the persistent selection panel. */
+html[data-hr-state="failed"] .hr-runtime-choice{display:none!important}
+
+/* Automatic START status controls. */
+#hr-auto-entry[hidden],#hr-restart-cancel[hidden],#hr-restart-back[hidden],#hr-auto-entry-cancel[hidden]{display:none!important}
+#hr-auto-entry{order:5;color:#d7efff;text-align:center;font:600 13px/1.3 Arial,Tahoma,sans-serif;margin:5px auto}
+#hr-auto-entry-message{display:block;margin:3px auto}
+#hr-auto-entry-cancel,#hr-restart-back{display:inline-block;padding:4px 12px;margin:4px auto 0;border:1px solid #6d93bf;border-radius:6px;background:rgba(9,22,43,.94);color:#e7f4ff;font:600 12px Arial}
